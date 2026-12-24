@@ -11,6 +11,8 @@
 
 [iPhone 朗讀使用說明](iPhone朗讀使用說明.md) · [GitHub 與 Cloudflare 設定步驟](GitHub與Cloudflare部署說明.md)
 
+關機後要從手機修改網站，請依 [Codex Cloud 設定](CodexCloud設定.md) 建立及發布專用雲端環境。儲存庫已備妥跨平台檢查指令與 `AGENTS.md`；環境發布與 Cloudflare Token 設定是尚待確認的獨立步驟。
+
 ## 自動部署
 
 `main` 的網站檔案變更 → GitHub Actions 檢查 → Wrangler 直接上傳 `site/` → Cloudflare Pages。
