@@ -41,6 +41,6 @@
 
 GitHub 已有 `CLOUDFLARE_ACCOUNT_ID`。請自行在 Cloudflare 建立僅包含指定帳號之 **Cloudflare Pages → Edit** 的 Token，存入 [GitHub Secrets](https://github.com/ateam1316-cpu/south-island-english/settings/secrets/actions)，名稱 `CLOUDFLARE_API_TOKEN`。不需把 Token 交給雲端編碼環境或貼到聊天。
 
-待 Token 儲存後，助手可在背景設定部署專案變數、執行首次 Actions 並檢查站台。自動部署使用 Direct Upload，不啟用 Cloudflare Git 建置。
+Cloudflare Token 與部署專案變數已設定，首次 Actions 部署成功，正式網址為 https://south-island-english.pages.dev 。自動部署使用 Direct Upload，不啟用 Cloudflare Git 建置。Codex Cloud 專用環境的建立與發布仍待確認。
 
 Codex Cloud 使用現有 ChatGPT 方案與用量，遇到升級、購買額度或付款提示時停止；不會因為發布環境就承諾無限免費運算。網站與 Actions 仍採免費靜態託管及公開儲存庫標準執行器。

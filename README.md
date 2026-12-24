@@ -7,11 +7,11 @@
 - 僅使用瀏覽器明確標記為本機的英語音色，不呼叫付費語音 API。
 - 收藏、簡易複習與進度保存在此瀏覽器，可匯出及合併備份。
 
-直接開啟 `site/index.html` 即可試讀。手機請使用 Cloudflare 部署後的 HTTPS 網址。完整 90 天教材、離線網頁功能與 iPhone 實機語音驗收仍待完成。
+網站已上線：[南島・十分鐘](https://south-island-english.pages.dev)。iPhone 請用 Safari 開啟。完整 90 天教材、離線網頁功能與 iPhone 實機語音驗收仍待完成。
 
 [iPhone 朗讀使用說明](iPhone朗讀使用說明.md) · [GitHub 與 Cloudflare 設定步驟](GitHub與Cloudflare部署說明.md)
 
-關機後要從手機修改網站，請依 [Codex Cloud 設定](CodexCloud設定.md) 建立及發布專用雲端環境。儲存庫已備妥跨平台檢查指令與 `AGENTS.md`；環境發布與 Cloudflare Token 設定是尚待確認的獨立步驟。
+Cloudflare 部署憑證已設定，首次 Actions 部署成功。關機後要從手機修改網站，仍需依 [Codex Cloud 設定](CodexCloud設定.md) 建立及發布專用雲端環境；儲存庫已備妥跨平台檢查指令與 `AGENTS.md`。
 
 ## 自動部署
 

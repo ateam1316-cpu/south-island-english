@@ -21,4 +21,4 @@
 
 **驗證範圍：** 已完成瀏覽器操作、手機尺寸排版及受控語音引擎模擬測試，未在實體 iPhone 17／17 Pro 上試聽。需要在你的手機確認音色可用、發音及語速，以及是否能離線朗讀。網站本身的離線快取功能仍未實作，因此目前不能保證斷網後能重新開啟網站。
 
-目前網站檔案與部署 ZIP 已更新，尚未部署至你的 Cloudflare 帳號。Windows 本機檔案連結無法直接在 iPhone 開啟；部署後請用 Cloudflare 提供的 HTTPS 網址。
+網站已部署至 [https://south-island-english.pages.dev](https://south-island-english.pages.dev)，可以直接用 iPhone Safari 開啟測試。首次部署已檢查首頁與朗讀、教材檔案回應成功；實際 iPhone 聲音仍需在手機驗收。
