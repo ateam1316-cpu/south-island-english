@@ -1,0 +1,23 @@
+# Local credentials, tooling and generated previews
+.env
+.env.*
+!.env.example
+.dev.vars*
+.wrangler/
+.tools/
+node_modules/
+artifacts/
+*.zip
+*.pem
+*.key
+*.pfx
+*.p12
+.git-credentials
+.DS_Store
+Thumbs.db
+.agents/
+.codex/
+.aws/
+
+# Personal planning notes remain on this computer.
+/規劃與零費用方案.md

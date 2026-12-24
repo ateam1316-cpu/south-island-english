@@ -1,0 +1,43 @@
+.speech-panel{background:var(--light);border:1px solid #d5ddcd;border-radius:16px;padding:20px;margin:0 0 24px}
+.speech-panel-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.speech-panel-title h2{font-size:19px;margin:0}
+.speech-voice-label{display:block;color:var(--muted);font-size:13px}
+.speech-voice-label select{display:block;width:100%;min-width:0;margin-top:5px;padding:10px 12px;min-height:46px;background:var(--paper);border:1px solid #c7d1bd;border-radius:9px;color:var(--ink);font-size:14px;text-overflow:ellipsis}
+.speech-voice-label select:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.speech-settings{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.speech-settings button,.speech-buttons button{min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid #cad3c3;color:var(--green);background:var(--paper);font-size:13px;line-height:1.5}
+.speech-settings button[aria-pressed=true]{background:var(--green);color:var(--paper);border-color:var(--green)}
+.speech-settings button[aria-pressed=true]:before{content:'✓ ';font-weight:600}
+.speech-status{margin-top:12px;font-size:13px;color:var(--green);overflow-wrap:anywhere;min-height:22px}
+.speech-help{border-top:1px solid #d0d8c8;margin-top:12px;padding-top:8px;font-size:12px;color:var(--muted)}
+.speech-help summary{cursor:pointer;min-height:36px;padding:6px 0;color:var(--green)}
+.speech-help p{margin:7px 0;line-height:1.8}
+.speech-buttons{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;text-align:left}
+.speech-buttons button:hover:enabled,.speech-settings button:hover:enabled{border-color:var(--green);background:#dfe8d6;color:var(--green)}
+.speech-buttons button:disabled{opacity:.55}
+.lesson-word{min-width:0;border:1px solid var(--line);background:#f3f4ed;border-radius:12px;padding:13px}
+.lesson-word .flashcard{display:block;width:100%;min-height:90px;padding:4px 1px;background:transparent;border:0}
+.lesson-example{font-size:14px;line-height:1.7;margin-top:10px}
+.lesson-word .speech-buttons{margin-top:12px}
+.lesson-word .speech-buttons button{flex:1;padding:8px 5px}
+.review-card>.speech-buttons{justify-content:center;margin-bottom:20px}
+.review-answer .speech-buttons{justify-content:center}
+.priority-vocabulary{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.priority-term{min-width:0;padding:12px;background:#f3f4ed;border:1px solid var(--line);border-radius:10px}
+.priority-term>strong{font-size:16px;overflow-wrap:anywhere}
+.priority-term>p{font-size:12px;margin-top:3px}
+.priority-term .speech-buttons{margin-top:9px}
+@media(max-width:560px){
+  .speech-panel{padding:16px;margin-bottom:20px}
+  .speech-panel-title h2{font-size:18px}
+  .speech-panel-title .pill{font-size:11px;padding:3px 9px}
+  .speech-settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .speech-settings button{font-size:12px;padding:8px 3px;min-width:0}
+  .speech-buttons{gap:6px}
+  .speech-buttons button{padding:9px 11px;font-size:13px}
+  .lesson-vocab{grid-template-columns:1fr}
+  .lesson-word{padding:14px}
+  .lesson-word .flashcard{min-height:85px}
+  .lesson-word .speech-buttons button{flex:0 1 auto;padding:9px 12px}
+  .priority-vocabulary{grid-template-columns:1fr}
+}

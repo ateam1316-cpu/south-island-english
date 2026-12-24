@@ -1,0 +1,33 @@
+# 南島・十分鐘
+
+手機優先的紐西蘭南島自駕英文學習網站，使用原生 HTML、CSS 與 JavaScript。
+
+- 90 天逐日主題、3 堂可試讀課程、12 個練習詞，以及登機、轉機、住宿、租車、購物的重點詞彙與問答示例。
+- 單字、例句與課文支援手機本機英語朗讀，一般 1×、慢速 0.75×、重播與停止。
+- 僅使用瀏覽器明確標記為本機的英語音色，不呼叫付費語音 API。
+- 收藏、簡易複習與進度保存在此瀏覽器，可匯出及合併備份。
+
+直接開啟 `site/index.html` 即可試讀。手機請使用 Cloudflare 部署後的 HTTPS 網址。完整 90 天教材、離線網頁功能與 iPhone 實機語音驗收仍待完成。
+
+[iPhone 朗讀使用說明](iPhone朗讀使用說明.md) · [GitHub 與 Cloudflare 設定步驟](GitHub與Cloudflare部署說明.md)
+
+## 自動部署
+
+`main` 的網站檔案變更 → GitHub Actions 檢查 → Wrangler 直接上傳 `site/` → Cloudflare Pages。
+
+Cloudflare 不連接 Git 儲存庫，不執行 Cloudflare Git 建置。第一次部署會在指定帳號建立尚不存在的 Direct Upload 專案。每次上傳仍有部署紀錄，並受平台 API、檔案及專案限制。
+
+GitHub 需設定兩個 Secrets：`CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`，以及一個 Variable：`CLOUDFLARE_PAGES_PROJECT`。變數尚未設定時部署工作保持停用。設定完成後可在 Actions 頁手動執行，之後網站程式碼更新會自動部署。
+
+使用公開儲存庫與標準 Ubuntu 執行器，不使用付費的大型執行器，不建立 Actions artifacts 或快取，也沒有排程。只有 `main` 的 `site/`、部署流程或部署檢查程式變更會觸發；修改說明文件不觸發部署。若儲存庫改為私有，部署工作會停止，以免超過私有儲存庫的免費額度。
+
+## 本機檢查
+
+```text
+node scripts/check-site.cjs
+node --test scripts/cloudflare-preflight.test.cjs
+```
+
+`scripts/verify.cjs` 與 `scripts/verify-speech.cjs` 使用開發環境內附的 Playwright 與 Windows Chrome，驗證畫面、答題、進度、備份及語音流程。語音採受控模擬，不代表已在實體 iPhone 試聽；這些瀏覽器測試不會在自動部署時安裝或執行。
+
+`site/` 是唯一部署目錄。生成的 ZIP、畫面、測試備份、個人規劃筆記與本機工具不加入 Git。
