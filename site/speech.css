@@ -31,7 +31,8 @@
   .speech-panel{padding:16px;margin-bottom:20px}
   .speech-panel-title h2{font-size:18px}
   .speech-panel-title .pill{font-size:11px;padding:3px 9px}
-  .speech-settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .speech-settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .speech-settings [data-speech-stop]{grid-column:1/-1}
   .speech-settings button{font-size:12px;padding:8px 3px;min-width:0}
   .speech-buttons{gap:6px}
   .speech-buttons button{padding:9px 11px;font-size:13px}

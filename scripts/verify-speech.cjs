@@ -88,6 +88,18 @@ const { chromium } = require(path.resolve(path.dirname(process.execPath), '../no
     assert.equal(await page.locator('[data-speech-rate="0.75"]').getAttribute('aria-pressed'), 'true');
     assert.equal(await page.locator('[data-speech-voice] option:checked').textContent(), 'Local US · en-US · 本機');
     assert(await repeatButton().isDisabled());
+    for (const rate of [1.1, 1.25]) {
+      await page.getByRole('button', { name: `加速 ${rate}×`, exact: true }).click();
+      await wordButton().click();
+      assert.equal((await calls()).at(-1).rate, rate);
+      await exampleButton().click();
+      assert.equal((await calls()).at(-1).rate, rate);
+      await repeatButton().click();
+      assert.equal((await calls()).at(-1).rate, rate);
+      assert.equal((await calls()).at(-1).text, 'I need to declare some food.');
+    }
+    await page.reload(); await supplyVoices();
+    assert.equal(await page.locator('[data-speech-rate="1.25"]').getAttribute('aria-pressed'), 'true');
     await wordButton().click(); await page.evaluate(() => speechMock.fail('not-allowed'));
     assert.match(await page.locator('[data-speech-status]').textContent(), /尚未獲准/);
     assert(await page.getByRole('button', { name: '停止朗讀' }).isDisabled());

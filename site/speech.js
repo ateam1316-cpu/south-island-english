@@ -2,13 +2,15 @@
 (() => {
   'use strict';
   const KEY = 'south-island-local-speech-v1';
+  const RATES = [0.75, 1, 1.1, 1.25];
+  const rateLabel = rate => `${rate === 1 ? '一般' : rate < 1 ? '慢速' : '加速'} ${rate}×`;
   const synth = window.speechSynthesis;
   const supported = !!(synth && typeof synth.getVoices === 'function' && typeof synth.speak === 'function' && typeof synth.cancel === 'function' && typeof window.SpeechSynthesisUtterance === 'function');
   let preferences = { voiceKey: '', rate: 1 };
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (saved && typeof saved.voiceKey === 'string') preferences.voiceKey = saved.voiceKey;
-    if (saved?.rate === 0.75) preferences.rate = 0.75;
+    if (RATES.includes(saved?.rate)) preferences.rate = saved.rate;
   } catch { /* Speech still works when browser storage is unavailable. */ }
   let voices = [];
   let selected = null;
@@ -50,6 +52,7 @@
   function snapshot() {
     return {
       supported, available: !!selected, active: !!current, rate: preferences.rate,
+      rates: RATES.map(value => ({ value, label: rateLabel(value) })),
       selected: selected ? voiceKey(selected) : '',
       voices: voices.map(v => ({ key: voiceKey(v), name: v.name, lang: v.lang })),
       message: !supported ? '此瀏覽器無法使用內建朗讀，請用 iPhone Safari 開啟。' : !selected ? '尚未偵測到本機英語音色。請查看下方設定說明，再點「重新偵測音色」。' : message || '已就緒，點單字或例句開始朗讀。'
@@ -97,9 +100,9 @@
   }
   function repeat(key) { const last = history.get(key); return last ? play(key, last.text, last.label) : false; }
   function setRate(rate) {
-    if (rate !== 1 && rate !== 0.75) return;
+    if (!RATES.includes(rate)) return;
     stop(true); preferences.rate = rate; persist();
-    message = `已切換${rate === 1 ? '一般' : '慢速'}，下次朗讀或重播時套用。`; notify();
+    message = `已切換${rateLabel(rate)}，下次朗讀或重播時套用。`; notify();
   }
   function setVoice(key) {
     refresh(); const voice = voices.find(v => voiceKey(v) === key);
