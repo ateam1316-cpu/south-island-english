@@ -32,13 +32,13 @@ const { chromium } = require(path.resolve(path.dirname(process.execPath), '../no
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(base);
-    await page.getByRole('link', { name: '試讀第一課' }).click();
+    await page.getByRole('link', { name: '進入課程' }).click();
     await page.getByRole('button', { name: 'declare 點一下，確認意思' }).click();
     await page.getByText('申報', { exact: true }).waitFor({ state: 'visible' });
     await page.locator('input[name="q0"][value="1"]').check();
     await page.locator('input[name="q1"][value="2"]').check();
     await page.getByRole('button', { name: '核對答案' }).click();
-    await page.getByRole('heading', { name: '2 / 2 題答對・閱讀示範完成' }).waitFor();
+    await page.getByRole('heading', { name: '2 / 2 題答對・本課完成' }).waitFor();
     assert.equal(await page.locator('input:disabled').count(), 6);
     const key = 'south-island-english-prototype-v1';
     const completed = await page.evaluate(k => JSON.parse(localStorage.getItem(k)), key);
@@ -47,10 +47,10 @@ const { chromium } = require(path.resolve(path.dirname(process.execPath), '../no
     assert(await page.getByRole('region', { name: '手機本機朗讀設定' }).isVisible());
 
     await page.goto(`${base}/#words`);
-    await page.getByRole('button', { name: '收藏 declare', exact: true }).click();
+    await page.locator('[data-action=star][data-id="1:0"]').click();
     await page.reload();
     await page.getByRole('button', { name: '取消收藏 declare', exact: true }).waitFor();
-    await page.getByRole('searchbox').fill('油');
+    await page.getByRole('searchbox').fill('unleaded petrol');
     assert.equal(await page.locator('.vocab').count(), 2);
     await page.getByRole('searchbox').fill('');
     const downloadEvent = page.waitForEvent('download');
@@ -96,14 +96,14 @@ const { chromium } = require(path.resolve(path.dirname(process.execPath), '../no
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(base); await page.reload();
     await page.screenshot({ path: path.join(artifacts, 'preview-mobile.png'), fullPage: true });
-    const startButton = await page.getByRole('link', { name: '開始今天的示範' }).boundingBox();
+    const startButton = await page.getByRole('link', { name: '開始第 1 天' }).boundingBox();
     assert(startButton && startButton.y + startButton.height < 760, 'Primary action must be visible above the mobile navigation');
     await page.screenshot({ path: path.join(artifacts, 'preview-mobile-first-screen.png') });
     await page.setViewportSize({ width: 1366, height: 980 });
     await page.reload();
     await page.screenshot({ path: path.join(artifacts, 'preview-desktop.png'), fullPage: true });
     const counts = await page.evaluate(() => ({ days: SOUTH_ISLAND_COURSE.weeks.reduce((n, w) => n + w.days.length, 0) + SOUTH_ISLAND_COURSE.finalDays.length, samples: SOUTH_ISLAND_COURSE.lessons.length }));
-    assert.deepEqual(counts, { days: 90, samples: 3 });
+    assert.deepEqual(counts, { days: 90, samples: 90 });
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ status: 'PASS', counts, responsiveChecks: routes.length * 4, checked: ['reading quiz', 'incorrect answer feedback', 'progress persistence', 'bookmarks', 'word search', 'backup export', 'backup merge', 'malformed backup protection', 'flashcard review', 'CSP', 'mobile and desktop layout'], screenshots: ['artifacts/preview-mobile.png', 'artifacts/preview-desktop.png'] }, null, 2));
     await context.close();

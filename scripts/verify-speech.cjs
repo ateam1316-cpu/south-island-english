@@ -54,9 +54,9 @@ const { chromium } = require(path.resolve(path.dirname(process.execPath), '../no
     ];
     const supplyVoices = () => page.evaluate(v => speechMock.setVoices(v), voices);
     const calls = () => page.evaluate(() => speechMock.calls);
-    const wordButton = () => page.getByRole('button', { name: '朗讀單字：declare', exact: true });
+    const wordButton = () => page.locator('.vocab').first().getByRole('button', { name: '朗讀單字：declare', exact: true });
     const exampleButton = () => page.getByRole('button', { name: '朗讀例句：I need to declare some food.', exact: true });
-    const repeatButton = () => page.getByRole('button', { name: '重播：declare', exact: true });
+    const repeatButton = () => page.locator('.vocab').first().getByRole('button', { name: '重播：declare', exact: true });
 
     await page.goto(`${base}/#words`);
     assert(await wordButton().isDisabled());
@@ -69,7 +69,7 @@ const { chromium } = require(path.resolve(path.dirname(process.execPath), '../no
     await wordButton().click();
     assert.deepEqual((await calls()).at(-1), { text: 'declare', rate: 1, voice: voices[4] });
     assert(await repeatButton().isEnabled());
-    assert(await page.getByRole('button', { name: '重播：bond', exact: true }).isDisabled());
+    assert(await page.locator('.vocab').filter({has:page.locator('[data-id="8:0"]')}).getByRole('button', { name: '重播：bond', exact: true }).isDisabled());
     await page.getByRole('button', { name: '慢速 0.75×' }).click();
     await repeatButton().click();
     assert.equal((await calls()).at(-1).rate, 0.75);
@@ -152,7 +152,7 @@ const { chromium } = require(path.resolve(path.dirname(process.execPath), '../no
     await unsupported.addInitScript(() => Object.defineProperty(window, 'speechSynthesis', { value: undefined }));
     const unsupportedPage = await unsupported.newPage();
     await unsupportedPage.goto(`${base}/#words`);
-    assert(await unsupportedPage.getByRole('button', { name: '朗讀單字：declare', exact: true }).isDisabled());
+    assert(await unsupportedPage.locator('.vocab').first().getByRole('button', { name: '朗讀單字：declare', exact: true }).isDisabled());
     assert.match(await unsupportedPage.locator('[data-speech-status]').textContent(), /請用 iPhone Safari/);
     await unsupported.close(); await context.close();
     const result = { status: 'PASS', engine: 'controlled browser mock; no real iPhone audio test', checks: ['word and example playback', '0.75x and 1x speed', 'per-card replay', 'stop and rapid-click race handling', 'local English voices only', 'remote and unknown voices rejected', 'voice and speed preference persistence', 'delayed voice discovery without autoplay', 'voice removal before playback', 'playback error handling', 'navigation and pagehide cancellation', 'lesson, trip and priority vocabulary integration', 'mobile layout', 'zero external requests', 'missing API and voice lookup failure'] };

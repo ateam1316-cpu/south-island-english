@@ -4,3 +4,9 @@
 .communication-priorities{margin-bottom:22px}.communication-priorities .word-chips span span{padding:0;border:0;background:none;border-radius:0}.communication-priorities summary{line-height:1.8}.communication-priorities .phrase small{display:block;margin:7px 0;color:var(--muted)}
 @media(max-width:560px){.hero-start{margin-top:17px;font-size:13px;min-height:44px}.hero-art{height:90px;min-height:90px}}
 @media(prefers-reduced-motion:no-preference){button,a{transition:background-color .15s ease,color .15s ease}.flashcard:active{transform:scale(.985)}}
+
+/* Preserve each turn when reading a dialogue or its translation. */
+.passage,.parallel{white-space:pre-line}
+.week a.day-tag{font-size:13px;min-height:44px;display:inline-flex;align-items:center;flex-shrink:0}
+.week li>span:nth-child(2),.lesson-word,.vocab,.stat{min-width:0;overflow-wrap:anywhere}
+#quiz-result .wide{margin-top:12px}
