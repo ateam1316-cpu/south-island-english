@@ -10,7 +10,7 @@
 .speech-settings button[aria-pressed=true]:before{content:'✓ ';font-weight:600}
 .speech-status{margin-top:12px;font-size:13px;color:var(--green);overflow-wrap:anywhere;min-height:22px}
 .speech-help{border-top:1px solid #d0d8c8;margin-top:12px;padding-top:8px;font-size:12px;color:var(--muted)}
-.speech-help summary{cursor:pointer;min-height:36px;padding:6px 0;color:var(--green)}
+.speech-help summary{cursor:pointer;min-height:44px;padding:6px 0;color:var(--green)}
 .speech-help p{margin:7px 0;line-height:1.8}
 .speech-buttons{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;text-align:left}
 .speech-buttons button:hover:enabled,.speech-settings button:hover:enabled{border-color:var(--green);background:#dfe8d6;color:var(--green)}
@@ -49,3 +49,5 @@
 .listening .passage{color:var(--ink);margin-bottom:10px}
 .listening .quiz-item,.listening .quiz-result{scroll-margin-bottom:100px}
 #more-words{margin-top:18px}
+.translation-detail summary{min-height:44px}
+.bookmark{width:44px;min-width:44px;height:44px}
