@@ -32,26 +32,30 @@ const { chromium } = require(path.resolve(path.dirname(process.execPath), '../no
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(base);
-    await page.getByRole('link', { name: '進入課程' }).click();
+    await page.getByRole('link', { name: '進入第 1 天' }).click();
     await page.getByRole('button', { name: 'declare 點一下，確認意思' }).click();
     await page.getByText('申報', { exact: true }).waitFor({ state: 'visible' });
     await page.locator('input[name="q0"][value="1"]').check();
     await page.locator('input[name="q1"][value="2"]').check();
     await page.getByRole('button', { name: '核對答案' }).click();
-    await page.getByRole('heading', { name: '2 / 2 題答對・本課完成' }).waitFor();
+    await page.getByRole('heading', { name: '2 / 2 題答對・閱讀完成' }).waitFor();
     assert.equal(await page.locator('input:disabled').count(), 6);
     const key = 'south-island-english-prototype-v1';
     const completed = await page.evaluate(k => JSON.parse(localStorage.getItem(k)), key);
     assert.deepEqual(completed.completed, [1]);
-    assert.equal(Object.keys(completed.reviews).length, 4);
+    assert.equal(Object.keys(completed.reviews).length, 8);
     assert(await page.getByRole('region', { name: '手機本機朗讀設定' }).isVisible());
 
+    await page.goto(`${base}/#today`);
+    await page.locator('.hero-start[href="#lesson-2"]').waitFor();
     await page.goto(`${base}/#words`);
+    await page.locator('#more-words').click();
+    assert.equal(await page.locator('.vocab').count(), 128);
     await page.locator('[data-action=star][data-id="1:0"]').click();
     await page.reload();
     await page.getByRole('button', { name: '取消收藏 declare', exact: true }).waitFor();
-    await page.getByRole('searchbox').fill('unleaded petrol');
-    assert.equal(await page.locator('.vocab').count(), 2);
+    await page.getByRole('searchbox').fill('無鉛汽油');
+    assert((await page.locator('.vocab').count()) >= 1);
     await page.getByRole('searchbox').fill('');
     const downloadEvent = page.waitForEvent('download');
     await page.getByRole('button', { name: '匯出學習備份' }).click();
@@ -92,6 +96,38 @@ const { chromium } = require(path.resolve(path.dirname(process.execPath), '../no
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `Horizontal overflow at ${width}: ${route}`);
       }
     }
+    await page.setViewportSize({ width: 320, height: 844 });
+    await page.goto(base + '/#roadmap');
+    await page.locator('.week-list').waitFor();
+    assert.equal(await page.locator('.week-list a').count(), 90);
+    const totals = await page.evaluate(async key => {
+      for (const lesson of SOUTH_ISLAND_COURSE.lessons) {
+        const changed = new Promise(resolve => window.addEventListener('hashchange', resolve, { once: true }));
+        location.hash = 'lesson-' + lesson.day;
+        await changed;
+        const clips = [...document.querySelectorAll('.listening')];
+        if (clips.length !== 3 || document.querySelectorAll('.flashcard').length !== 8) throw Error('Missing materials');
+        function submit(form, item) {
+          item.questions.forEach((q, i) => { form.querySelectorAll('fieldset')[i].querySelectorAll('input')[q.answer].checked = true; });
+          form.requestSubmit();
+          if (!form.querySelector('.completion')?.textContent.includes('2 / 2')) throw Error('Grading day ' + lesson.day);
+        }
+        clips.forEach((clip, i) => {
+          clip.open = true;
+          if (clip.querySelector('details').open || clip.querySelector('[data-speech-text]').dataset.speechText !== lesson.listening[i].passage) throw Error('Audio mismatch');
+          submit(clip.querySelector('form'), lesson.listening[i]);
+        });
+        submit(document.querySelector('#lesson-quiz'), lesson);
+        if (document.documentElement.scrollWidth > innerWidth) throw Error('Overflow day ' + lesson.day);
+        clips[0].querySelector('[data-action=retry]').click();
+        if (clips[0].querySelector(':checked') || !clips[1].querySelector('.completion') || !document.querySelector('#lesson-quiz .completion')) throw Error('Retry affected another quiz');
+      }
+      const saved = JSON.parse(localStorage.getItem(key));
+      return [saved.completed.length, Object.keys(saved.reviews).length];
+    }, key);
+    assert.deepEqual(totals, [90, 720]);
+    await page.locator('#lesson-quiz a[href="#roadmap"]').click();
+    await page.getByText('90 / 90', { exact: true }).waitFor();
     await page.evaluate(k => localStorage.removeItem(k), key);
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(base); await page.reload();

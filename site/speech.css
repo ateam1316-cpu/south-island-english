@@ -42,3 +42,10 @@
   .lesson-word .speech-buttons button{flex:0 1 auto;padding:9px 12px}
   .priority-vocabulary{grid-template-columns:1fr}
 }
+.listening>summary{font-size:16px;font-weight:600;min-height:48px}
+.listening>summary .pill{margin-left:6px;font-variant-numeric:tabular-nums}
+.listening[open]>summary{color:var(--rust)}
+.listening form{margin-top:16px}
+.listening .passage{color:var(--ink);margin-bottom:10px}
+.listening .quiz-item,.listening .quiz-result{scroll-margin-bottom:100px}
+#more-words{margin-top:18px}

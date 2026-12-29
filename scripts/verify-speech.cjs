@@ -126,6 +126,14 @@ const { chromium } = require(path.resolve(path.dirname(process.execPath), '../no
     assert.equal((await calls()).at(-1).text, 'How much is the bond?');
     await page.getByRole('button', { name: /^朗讀短文：/ }).click();
     assert.match((await calls()).at(-1).text, /^This car uses unleaded petrol\./);
+    const clip = page.locator('.listening').first();
+    await clip.locator('summary').first().click();
+    await clip.locator('[data-speech-action=play]').click();
+    await clip.locator('[data-speech-action=repeat]').click();
+    const audio = (await calls()).slice(-2);
+    assert.match(audio[0].text, /^We’ve already noted/);
+    assert.equal(audio[1].text, audio[0].text);
+    assert.equal(await clip.locator('details').getAttribute('open'), null);
     await page.goto(`${base}/#roadmap`); await supplyVoices();
     await page.getByText('轉機・找航廈、確認行李、轉機時間與錯過航班', { exact: true }).click();
     await page.getByRole('button', { name: '朗讀單字：connecting flight', exact: true }).click();
